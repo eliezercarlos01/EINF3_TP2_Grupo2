@@ -1,0 +1,11 @@
+# ficheiros gerados pelo compilador
+*.o
+*.obj
+*.exe
+*.out
+bin/
+obj/
+
+# ficheiros gerados pelo Code::Blocks (nao vao para o GitHub)
+*.depend
+*.layout
