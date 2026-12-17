@@ -108,11 +108,30 @@ void destruirPilha(Pilha *p)
 
 int popN(Pilha *p, int n)
 {
-    return 0;
+    int i;
+    if(p == NULL || n <= 0 || n > p->tamanho) return 0;
+    for (i = 0; i < n; i++) {
+        pop(p, NULL)
+    }
+    return 1 ;
 }
 
-void imprimirPilha(Pilha *p)
-{
+void imprimirPilha(Pilha *p){
+    if(p == NULL) return;
+    printf("\n======= PILHA (%d) =======\n", p->tamanho);
+    if(p->topo == NULL) {
+        printf("pilha vazia\n");
+    }else {
+        Prato *atual = p->topo;
+        printf("topo -> %d\n", atual->valor);
+        atual = atual->deBaixo;
+        while(atual != NULL) {
+            printf("        %d\n", atual->valor);
+            atual = atual->deBaixo;
+        
+        }
+    }
+    printf("===========================\n");
 }
 
 /* ---------- parte do Stélvio ---------- */
