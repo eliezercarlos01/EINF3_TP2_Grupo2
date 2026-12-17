@@ -119,6 +119,9 @@ void imprimirPilha(Pilha *p)
 
 int minimo(Pilha *p, int *resultado)
 {
+    
+    
+    
     return 0;
 }
 
