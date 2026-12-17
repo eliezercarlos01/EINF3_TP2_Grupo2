@@ -134,17 +134,29 @@ void imprimirPilha(Pilha *p){
     printf("===========================\n");
 }
 
-/* ---------- parte do Stélvio ---------- */
-
 int minimo(Pilha *p, int *resultado)
 {
+    if(p== NULL || p->topo == NULL || resultado==NULL){
     
-    
-    
+
     return 0;
+    }
+    
+    *resultado = p->topo->minAqui;
+    return 1;
+
 }
 
 int maximo(Pilha *p, int *resultado)
 {
+   if(p== NULL || p->topo==NULL || resultado ==NULL){
+
+
     return 0;
+    
+   }
+
+   *resultado = p->topo->maxAqui;
+   return 1;
 }
+
