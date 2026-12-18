@@ -1,11 +1,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <windows.h>
-#include "pinhaInt.h"
+#include "pilhaInt.h"
 int main(void)
 {
     SetConsoleOutputCP(65001);
-    SetConsoleOutputCP(65001);
+    SetConsoleCP(65001);
 
     Pilha *pilha=criarPilha();
     if (pilha==NULL){
@@ -17,18 +17,18 @@ int main(void)
 
     do
     {
-        imprimirPilha(Pilha);
+        imprimirPilha(pilha);
 
         printf("\n======== MENU ==========\n");
         printf("1-Inserir elemento(push)\n");
         printf("2-Remover topo(pop)\n");
         printf("3-Remover n elementos (popN)\n");
-        printf("4-Mostrar minímo \n");
-        printf("5-Mostrar maxím\n");
+        printf("4-Mostrar mínimo\n");
+        printf("5-Mostrar máximo\n");
         printf("0. Sair\n");
         printf("Escolha uma opção: \n");
 
-        if(scanf("%d",&opcoao)!=1);{
+        if(scanf("%d",&opcao)!=1){
 
             opcao=-1;
 
@@ -47,14 +47,14 @@ int main(void)
           {
             printf("Valor inválido \n");
           }     
-         while (getchar()!=\n){}
+         while (getchar()!='\n'){}
 
             break;
 
             case 2:
              if(pop(pilha,&valor))
             {
-                printf("Elemento removido: &d\n", valor);
+                printf("Elemento removido: %d\n", valor);
             }
             else
             {
@@ -71,7 +71,7 @@ int main(void)
              }
              else if(!popN(pilha, n))
              {
-                printf("N inválido ou mair«or que a pilha \n");
+                printf("N inválido ou maior que a pilha \n");
 
              }
              while (getchar()!='\n'){ }
@@ -112,8 +112,13 @@ int main(void)
             break;
 
         }
-        while (opcao != 0);
-    }
+
+        if(opcao != 0)
+        {
+            printf("\nPrima Enter para continuar...");
+            getchar();
+        }
+    } while (opcao != 0);
     
     destruirPilha(pilha);
     return 0;
