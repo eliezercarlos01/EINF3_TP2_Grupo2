@@ -104,31 +104,28 @@ void destruirPilha(Pilha *p)
     free(p);
 }
 
-/* ---------- parte do Adilson ---------- */
 
-int popN(Pilha *p, int n)
-{
+int popN(Pilha *p, int n) {
     int i;
-    if(p == NULL || n <= 0 || n > p->tamanho) return 0;
+    if (p == NULL || n <= 0 || n > p->tamanho) return 0;
     for (i = 0; i < n; i++) {
-        pop(p, NULL)
+        pop(p, NULL);
     }
     return 1 ;
 }
 
-void imprimirPilha(Pilha *p){
-    if(p == NULL) return;
+void imprimirPilha(Pilha *p) {
+    if (p == NULL) return;
     printf("\n======= PILHA (%d) =======\n", p->tamanho);
-    if(p->topo == NULL) {
+    if (p->topo == NULL) {
         printf("pilha vazia\n");
-    }else {
+    } else {
         Prato *atual = p->topo;
         printf("topo -> %d\n", atual->valor);
         atual = atual->deBaixo;
-        while(atual != NULL) {
+        while (atual != NULL) {
             printf("        %d\n", atual->valor);
             atual = atual->deBaixo;
-        
         }
     }
     printf("===========================\n");
